@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Vigil — Pons token guard &amp; MCP directory for Robinhood Chain</title>
-    <meta name="description" content="Vigil checks Pons token launches on Robinhood Chain (chain 4663) before you buy — contract, market, liquidity, age, identity — and catalogues the MCP tools and live data sources AI agents can use there." />
+    <title>Vigil — Guard for AI agents buying Pons launches on Robinhood Chain</title>
+    <meta name="description" content="AI agents buy Pons launches unsupervised. Vigil checks the token first — contract, market, liquidity, age, identity on Robinhood Chain (4663) — and returns ALLOW, WAIT, BLOCK, or DEFER with rule reasons." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -339,7 +339,7 @@
       .rule h3 { margin: 6px 0 6px; font-size: 16px; }
       .rule p { margin: 0; font-size: 14px; color: var(--ink-2); }
 
-      /* ---------- MCP directory ---------- */
+      /* ---------- MCP / data sources ---------- */
       .dir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .srv {
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
@@ -525,7 +525,7 @@
         background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 6%, var(--bg-soft)), var(--bg-soft));
         border-block: 1px solid var(--line);
       }
-      section#verdicts {
+      section#docs {
         margin-top: 46px; padding-bottom: 46px;
         background: var(--bg-soft); border-block: 1px solid var(--line);
       }
@@ -658,16 +658,16 @@
       .srv:hover { box-shadow: var(--shadow); }
 
       /* verdicts become a dark band, bookending the hero */
-      section#verdicts {
+      section#docs {
         background:
           radial-gradient(640px 300px at 90% -60px, rgba(227, 169, 61, .16), transparent 65%),
           radial-gradient(520px 260px at -60px 110%, rgba(76, 195, 138, .10), transparent 65%),
           linear-gradient(165deg, #141814 0%, #0a0d0b 100%);
         border-block-color: #232a24;
       }
-      section#verdicts .sec-head h2 { color: #f2f4ee; }
-      section#verdicts .sec-head h2::before { color: #e3a93d; }
-      section#verdicts .sec-head p { color: #a9b4a4; }
+      section#docs .sec-head h2 { color: #f2f4ee; }
+      section#docs .sec-head h2::before { color: #e3a93d; }
+      section#docs .sec-head p { color: #a9b4a4; }
 
       /* closing CTA band */
       .cta-band {
@@ -691,6 +691,53 @@
       }
       .cta-band .btn { position: relative; padding: 14px 24px; font-size: 16px; border-radius: 12px; }
       @media (max-width: 880px) { .cta-band { padding: 30px 22px; } }
+
+      /* ---------- prome-style reshape: problem, mcp tabs, docs ---------- */
+      .risk-list { border-top: 1px solid var(--line); }
+      .risk { display: grid; grid-template-columns: 150px 1fr auto; gap: 18px; align-items: baseline; padding: 20px 4px; border-bottom: 1px solid var(--line); }
+      .risk .rk { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--red); }
+      .risk h3 { margin: 0 0 4px; font-size: 18px; }
+      .risk p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 46em; }
+      .risk .rule-tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--amber-strong); border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--line)); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .risk .rule-tag { color: var(--amber); } }
+      .mcp-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: start; margin-bottom: 26px; }
+      .tool-list { display: grid; gap: 10px; }
+      .tool-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+      .tool-row code { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: var(--amber-strong); word-break: break-word; }
+      @media (prefers-color-scheme: dark) { .tool-row code { color: var(--amber); } }
+      .tool-row p { margin: 5px 0 0; font-size: 14px; color: var(--ink-2); }
+      .install-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 20px; }
+      .install-card h3 { margin: 0 0 6px; font-size: 19px; font-family: var(--display); }
+      .install-card .sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+      .tab-btn { font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); border-radius: 999px; padding: 8px 14px; min-height: 38px; }
+      .tab-btn[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .tab-panel[hidden] { display: none; }
+      .tab-panel .codeblock { margin-bottom: 10px; }
+      .example-flag { display: inline-flex; align-items: center; gap: 8px; background: var(--wait-soft); color: var(--wait); border: 1px solid var(--wait); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 14px; }
+      .docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+      .doc-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 20px; color: #d9e0d4; }
+      .doc-card h3 { margin: 0 0 12px; font-size: 17px; color: #f2f4ee; font-family: var(--display); }
+      .doc-card p, .doc-card li { font-size: 14px; color: #aeb8ab; }
+      .doc-card ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
+      .doc-card .codeblock { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.1); }
+      .canon-row { display: grid; gap: 2px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .canon-row:last-child { border-bottom: 0; }
+      .canon-row b { color: #f0bc55; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+      .canon-row span { font-family: "IBM Plex Mono", monospace; font-size: 12px; word-break: break-all; color: #c9d1c5; }
+      .ref-row { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 14px; }
+      .ref-row:last-child { border-bottom: 0; }
+      .ref-row .rid { font-family: "IBM Plex Mono", monospace; color: #f0bc55; font-weight: 600; }
+      .ref-row span { color: #aeb8ab; }
+      .ref-row b { color: #ecefe7; }
+      .live-today { margin: 30px 0 16px; }
+      .live-today h3 { font-size: 21px; margin: 0 0 6px; font-family: var(--display); }
+      .live-today p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 48em; }
+      @media (max-width: 880px) {
+        .mcp-layout, .docs-grid { grid-template-columns: 1fr; }
+        .risk { grid-template-columns: 1fr; gap: 6px; }
+        .risk .rule-tag { justify-self: start; }
+      }
     </style>
   </head>
   <body>
@@ -705,10 +752,11 @@
           </span>
         </a>
         <nav class="main" aria-label="Main">
+          <a href="#how">How it works</a>
           <a href="#guard">Guard</a>
-          <a href="#mcp">MCP directory</a>
-          <a href="#verdicts">Verdicts</a>
-          <a href="#token">Token</a>
+          <a href="#mcp">MCP</a>
+          <a href="#docs">Docs</a>
+          <a href="#faq">FAQ</a>
           <button class="btn primary wallet-btn" id="walletBtn" type="button"><span class="addr">Connect wallet</span></button>
         </nav>
       </div>
@@ -719,24 +767,24 @@
       <div class="hero">
         <div class="wrap hero-grid">
           <div>
-            <div class="status-pill"><span class="pulse-dot"></span> Guard live · Robinhood Chain mainnet · read-only, nothing signed</div>
-            <h1>Check the token <span class="hl">before</span> you buy it.</h1>
-            <p class="lede">Vigil is the guard and MCP directory for Robinhood Chain. Paste any Pons launch contract and Vigil reads the chain and the market itself — contract, liquidity, age, identity — then gives one verdict: <strong>ALLOW</strong>, <strong>WAIT</strong>, <strong>BLOCK</strong>, or <strong>DEFER</strong> when the data itself is unreachable. Below, the directory lists the MCP tools and live data sources an AI agent can actually use on Robinhood Chain.</p>
+            <div class="status-pill"><span class="pulse-dot"></span> Guard live · Pons · Robinhood Chain 4663 · read-only, nothing signed</div>
+            <h1>AI agents buy Pons launches unsupervised. <span class="hl">Vigil checks first.</span></h1>
+            <p class="lede">An agent sees a fresh Pons launch and buys in seconds — copycat ticker, empty pool, first-minute rug and all. Vigil sits between the agent and the buy: it reads the contract on Robinhood Chain, the launch record on Pons, and the live market, then returns one verdict with rule reasons — <strong>ALLOW</strong>, <strong>WAIT</strong>, <strong>BLOCK</strong>, or <strong>DEFER</strong> when the data itself is unreachable. The same check runs below for humans, live, right now.</p>
             <div class="hero-cta">
               <a class="btn amber" href="#guard" style="text-decoration:none">Run the guard</a>
-              <a class="btn" href="#mcp" style="text-decoration:none">Browse MCP servers</a>
+              <a class="btn" href="#mcp" style="text-decoration:none">Give it to your agent</a>
             </div>
             <div class="fact-row">
-              <div class="fact"><b>4663</b><span>Robinhood chain ID</span></div>
-              <div class="fact"><b>5</b><span>Guard checks per token</span></div>
-              <div class="fact"><b>3</b><span>Canonical reference tokens</span></div>
-              <div class="fact"><b>ETH</b><span>Gas &amp; network asset</span></div>
+              <div class="fact"><b>Pons</b><span>Launches guarded</span></div>
+              <div class="fact"><b>V1–V5</b><span>Rules per check</span></div>
+              <div class="fact"><b>4</b><span>Verdicts, weakest link</span></div>
+              <div class="fact"><b>0</b><span>Signatures requested</span></div>
             </div>
           </div>
           <div class="term-wrap">
             <div class="rings" aria-hidden="true"><span></span><span></span><span></span><div class="sweep"></div></div>
             <div class="term" aria-label="Sample guard session">
-              <div class="term-bar"><i></i><i></i><i></i><span>vigil — guard session · sample</span></div>
+              <div class="term-bar"><i></i><i></i><i></i><span>agent → vigil · guard session · sample</span></div>
               <div class="term-body" id="termBody"></div>
             </div>
           </div>
@@ -745,17 +793,72 @@
 
       <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
-          <span>Chain 4663</span><i>◆</i><span>Gas · ETH</span><i>◆</i><span>Launchpad · Pons</span><i>◆</i><span>5 guard checks</span><i>◆</i><span>Allow / Wait / Block / Defer</span><i>◆</i><span>Canonical WETH · PONS · USDG</span><i>◆</i><span>Read-only · no signatures</span><i>◆</i>
-          <span>Chain 4663</span><i>◆</i><span>Gas · ETH</span><i>◆</i><span>Launchpad · Pons</span><i>◆</i><span>5 guard checks</span><i>◆</i><span>Allow / Wait / Block / Defer</span><i>◆</i><span>Canonical WETH · PONS · USDG</span><i>◆</i><span>Read-only · no signatures</span><i>◆</i>
+          <span>Agents trade unsupervised</span><i>◆</i><span>Vigil checks first</span><i>◆</i><span>Pons · Robinhood Chain 4663</span><i>◆</i><span>Rules V1–V5</span><i>◆</i><span>Allow / Wait / Block / Defer</span><i>◆</i><span>Canonical WETH · PONS · USDG</span><i>◆</i><span>Read-only · no signatures</span><i>◆</i>
+          <span>Agents trade unsupervised</span><i>◆</i><span>Vigil checks first</span><i>◆</i><span>Pons · Robinhood Chain 4663</span><i>◆</i><span>Rules V1–V5</span><i>◆</i><span>Allow / Wait / Block / Defer</span><i>◆</i><span>Canonical WETH · PONS · USDG</span><i>◆</i><span>Read-only · no signatures</span><i>◆</i>
         </div>
       </div>
+
+
+      <!-- ================= PROBLEM ================= -->
+      <section class="block" id="problem">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Agents don't hesitate. Launch traps count on it.</h2>
+            <p>A human might pause at a token that launched ninety seconds ago. An agent executing a strategy won't — it sees a ticker, a price, and a buy button. On Pons, three traps wait in exactly that gap.</p>
+          </div>
+          <div class="risk-list">
+            <div class="risk">
+              <span class="rk">Copycat</span>
+              <div><h3>Same ticker, wrong contract</h3><p>Anyone can launch a token called WETH, PONS, or USDG. The name is free; only one address is canonical. An agent matching by symbol buys the impostor.</p></div>
+              <span class="rule-tag">caught by V5</span>
+            </div>
+            <div class="risk">
+              <span class="rk">No exit</span>
+              <div><h3>A pool too thin to sell into</h3><p>A chart can look alive on a few hundred dollars of liquidity. Buying is easy; the sell that empties the pool is the trap.</p></div>
+              <span class="rule-tag">caught by V2 · V3</span>
+            </div>
+            <div class="risk">
+              <span class="rk">Minute one</span>
+              <div><h3>Launch chaos looks like momentum</h3><p>Snipers, fake volume, and instant rugs all live in a pair's first day — precisely when an unsupervised agent is fastest to act.</p></div>
+              <span class="rule-tag">caught by V4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="block" id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>How it works</h2>
+            <p>Three moves between an agent's idea and its signature. Vigil never signs, never holds funds, and never guesses — it only answers.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="snum">01</div>
+              <h3>The agent proposes a buy</h3>
+              <p>Before signing, the agent hands Vigil the one thing that identifies a token: the full contract address from the Pons launch. Not the name, not the ticker — the address.</p>
+            </div>
+            <div class="step">
+              <div class="snum">02</div>
+              <h3>Vigil checks the token</h3>
+              <p>Five rules run against live sources: the contract on Robinhood Chain (4663), the launch record from the Pons token API, and price, liquidity, and pair age from DEX Screener — Robinhood Chain pairs only.</p>
+            </div>
+            <div class="step">
+              <div class="snum">03</div>
+              <h3>The agent acts on the verdict</h3>
+              <p><strong>ALLOW</strong> — proceed. <strong>WAIT</strong> — hold and re-check. <strong>BLOCK</strong> — do not buy. <strong>DEFER</strong> — data unreachable, retry instead of guessing. Every verdict carries the rule IDs and reasons behind it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- ================= GUARD ================= -->
       <section class="block" id="guard">
         <div class="wrap">
           <div class="sec-head">
-            <h2>The Guard — Pons launches, checked live</h2>
-            <p>Every Pons launch looks the same on the surface: a name, a ticker, a chart that only goes up for the first minute. Vigil ignores the surface. Paste the contract address and it verifies the token on Robinhood Chain, checks its Pons record, and reads its live market from DEX Screener — in your browser, read-only, nothing signed.</p>
+            <h2>Guard checker — try the check your agent would run</h2>
+            <p>This is the live guard, not a demo of one. Paste any Pons launch contract and Vigil verifies it on Robinhood Chain, checks its Pons record, and reads its market from DEX Screener — in your browser, read-only, nothing signed. The verdict and rule reasons below are exactly what an agent gets back.</p>
           </div>
 
           <div class="guard-card">
@@ -801,66 +904,70 @@
         </div>
       </section>
 
-      <!-- ================= HOW A CHECK RUNS ================= -->
-      <section class="block" id="how">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>How a check runs</h2>
-            <p>Thirty seconds, three moves, zero signatures. This is the whole flow — there is no account, no deposit, and no step where Vigil can touch a token.</p>
-          </div>
-          <div class="steps">
-            <div class="step">
-              <div class="snum">01</div>
-              <h3>Paste the contract</h3>
-              <p>Copy the address from the launch page — the full 0x… string. Names and tickers can be copied by anyone; the address is the token's only real identity.</p>
-            </div>
-            <div class="step">
-              <div class="snum">02</div>
-              <h3>Vigil reads, never signs</h3>
-              <p>Your browser asks the Robinhood Chain RPC about the contract, the Pons token API about the launch, and DEX Screener about the market. The five checks run on answers anyone can verify — Vigil adds no data of its own.</p>
-            </div>
-            <div class="step">
-              <div class="snum">03</div>
-              <h3>One verdict, weakest link</h3>
-              <p>The verdict is set by the worst check, not the average. One hard failure is a BLOCK, one unproven point is a WAIT — no score to hide behind.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ================= MCP DIRECTORY ================= -->
+      <!-- ================= MCP ================= -->
       <section class="block" id="mcp">
         <div class="wrap">
           <div class="sec-head">
-            <h2>MCP directory — tools an agent can use on Robinhood Chain</h2>
-            <p>MCP (Model Context Protocol) is how AI agents call tools. Vigil's own guard MCP server is planned and labelled <strong>Example</strong> until it is deployed. No third-party MCP server is listed as verified for Robinhood Chain yet — instead, the directory shows the live data sources the guard itself reads, which an agent can call directly today. Anything marked <strong>Example</strong> is illustration, not a live server.</p>
+            <h2>MCP — put the guard inside your agent</h2>
+            <p>MCP (Model Context Protocol) is how AI agents call tools. Vigil's MCP server wraps the guard above into <span class="mono">vigil_*</span> tools an agent calls before it buys a Pons launch. <strong>Honest status: the MCP server is not live yet</strong> — the install configs below are examples showing the shape of connecting, with a placeholder endpoint. The guard on this page and the data sources further down are live today.</p>
           </div>
 
-          <div class="dir-grid">
-            <!-- Vigil (example) -->
-            <article class="srv">
-              <div class="srv-top">
-                <span class="srv-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c2.8-4.4 6-6.6 9.5-6.6s6.7 2.2 9.5 6.6c-2.8 4.4-6 6.6-9.5 6.6S5.3 16.4 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
-                <div>
-                  <h3>Vigil Guard MCP</h3>
-                  <span class="cat">Token guard · This project</span>
-                </div>
-                <span class="pill example">Example · not live yet</span>
+          <div class="mcp-layout">
+            <div>
+              <span class="example-flag">Example · MCP server not live yet</span>
+              <div class="tool-list" aria-label="Vigil MCP tools (example)">
+                <div class="tool-row"><code>vigil_check_token(address)</code><p>The full guard: runs rules V1–V5 on a Pons / Robinhood Chain contract and returns ALLOW, WAIT, BLOCK, or DEFER with the rule reasons.</p></div>
+                <div class="tool-row"><code>vigil_guard_trade(address, intent)</code><p>The pre-signing gate. The agent declares it wants to buy; Vigil answers whether the trade may proceed. Vigil itself never signs or submits anything.</p></div>
+                <div class="tool-row"><code>vigil_scan_launch(address)</code><p>A launch snapshot: Pons record, pair age, liquidity, price, and 24h volume — the raw evidence behind a verdict.</p></div>
+                <div class="tool-row"><code>vigil_canonical(symbol_or_address)</code><p>Identity check against the canonical reference list (WETH, PONS, USDG). Flags a copycat wearing a canonical ticker at the wrong address.</p></div>
               </div>
-              <p class="desc">Vigil's own MCP server is the planned form of the guard on this page: the same five checks over Robinhood Chain (4663) and Pons launches, callable by an agent before it buys, answering ALLOW, WAIT, BLOCK, or DEFER. It is <strong>not deployed yet</strong> — the config below is an example of what connecting will look like, and the tool names are provisional. Until it ships, use the guard above in your browser, or call the live data sources below directly.</p>
-              <div class="endpoint"><b>ENDPOINT</b><span class="mono">Not published — example only</span></div>
-              <div class="tools" aria-label="Vigil example tools">
-                <span class="tool">vigil_check_token (example)</span><span class="tool">vigil_get_verdict (example)</span><span class="tool">vigil_list_canonical (example)</span>
+            </div>
+            <div class="install-card">
+              <h3>Install (example)</h3>
+              <p class="sub">Placeholder endpoint — <span class="mono">vigil.example</span> is not a live server. When the MCP server ships, its real endpoint will be published here and these configs become copy-paste.</p>
+              <div class="tabs" role="tablist" aria-label="MCP install by client">
+                <button class="tab-btn" type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude Code</button>
+                <button class="tab-btn" type="button" role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+                <button class="tab-btn" type="button" role="tab" id="tab-any" aria-controls="panel-any" aria-selected="false" tabindex="-1">Any MCP client</button>
               </div>
-              <pre class="codeblock" id="code-vigil"># EXAMPLE — not a live server
+              <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+                <pre class="codeblock" id="code-mcp-claude"># EXAMPLE — not a live server
 claude mcp add --transport http vigil \
   https://vigil.example/mcp</pre>
-              <div class="srv-foot">
-                <button class="btn copy-btn" type="button" data-copy="code-vigil">Copy example</button>
-                <a class="site-link" href="#guard">Use the web guard instead ↑</a>
+                <button class="btn copy-btn" type="button" data-copy="code-mcp-claude">Copy example</button>
               </div>
-            </article>
+              <div class="tab-panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden>
+                <pre class="codeblock" id="code-mcp-cursor">// EXAMPLE — .cursor/mcp.json, not a live server
+{
+  "mcpServers": {
+    "vigil": { "url": "https://vigil.example/mcp" }
+  }
+}</pre>
+                <button class="btn copy-btn" type="button" data-copy="code-mcp-cursor">Copy example</button>
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-any" aria-labelledby="tab-any" hidden>
+                <pre class="codeblock" id="code-mcp-any">// EXAMPLE — generic MCP client config, not live
+{
+  "mcpServers": {
+    "vigil": {
+      "transport": "http",
+      "url": "https://vigil.example/mcp"
+    }
+  }
+}
+// Then instruct the agent: call vigil_guard_trade
+// before signing any Pons buy; stop on BLOCK.</pre>
+                <button class="btn copy-btn" type="button" data-copy="code-mcp-any">Copy example</button>
+              </div>
+            </div>
+          </div>
 
+          <div class="live-today">
+            <h3>Live today, without MCP</h3>
+            <p>An agent does not have to wait for the MCP server. These are the exact live data sources the guard reads — plain HTTP and JSON-RPC, callable right now, no key required. They are data sources, not MCP servers, and are labelled as such.</p>
+          </div>
+          <div class="dir-grid">
             <!-- Pons token API -->
             <article class="srv">
               <div class="srv-top">
@@ -930,22 +1037,59 @@ claude mcp add --transport http vigil \
             </article>
           </div>
 
-          <div class="dir-note"><strong>How this directory stays honest:</strong> no third-party MCP server is listed as verified for Robinhood Chain yet, because none has been verified here — Vigil's own entry stays labelled Example until its endpoint is real. The three data sources above are live today and are exactly what the guard reads; a listing is a pointer, not an endorsement, and agents should still run every consequential action through a guard.</div>
+          <div class="dir-note"><strong>How this stays honest:</strong> the Vigil MCP server is labelled Example until its endpoint is real — no config on this page connects to a live Vigil server today. The three data sources above are live and are exactly what the guard reads; a listing is a pointer, not an endorsement.</div>
         </div>
       </section>
 
-      <!-- ================= VERDICTS ================= -->
-      <section class="block" id="verdicts">
+      <!-- ================= DOCS ================= -->
+      <section class="block" id="docs">
         <div class="wrap">
           <div class="sec-head">
-            <h2>What a verdict means</h2>
-            <p>One word, no score to hide behind. The verdict is only ever as strong as its weakest check.</p>
+            <h2>Docs — verdicts, rules, canonical contracts</h2>
+            <p>The whole contract between Vigil and an agent: one verdict word, set by the weakest rule, with reasons an agent (or a human) can log and act on.</p>
           </div>
           <div class="verdict-grid">
             <div class="vcard allow" data-mark="✓"><h3>ALLOW</h3><p>Every check passed: real contract on Robinhood Chain, live market, deep enough liquidity, a pair older than a day, identity on record. Not a promise of profit — a statement that the known traps are absent.</p></div>
             <div class="vcard wait" data-mark="!"><h3>WAIT</h3><p>Nothing fatal, something unproven: a fresh pair, thin liquidity, an identity with no Pons or canonical record, or a check that could not run because a data source was unreachable. The token may be fine tomorrow; today the evidence is not in.</p></div>
             <div class="vcard block" data-mark="✕"><h3>BLOCK</h3><p>A hard failure: no contract at the address on this chain, no tradeable market, a copycat ticker, or liquidity so thin there is effectively no exit. Do not buy what you cannot sell.</p></div>
             <div class="vcard defer" data-mark="?"><h3>DEFER</h3><p>Every data source was unreachable from your browser, so Vigil refuses to guess. No verdict is better than a made-up one — try again in a moment.</p></div>
+          </div>
+
+          <div class="docs-grid">
+            <div class="doc-card">
+              <h3>Rule reference</h3>
+              <div class="ref-row"><span class="rid">V1</span><span><b>Contract is real.</b> Live bytecode on Robinhood Chain (4663), answering as an ERC-20. No contract here → BLOCK.</span></div>
+              <div class="ref-row"><span class="rid">V2</span><span><b>Market exists.</b> A tradeable pair with chainId <span class="mono">robinhood</span> on DEX Screener. No market here → BLOCK.</span></div>
+              <div class="ref-row"><span class="rid">V3</span><span><b>Liquidity depth.</b> Under $5k → BLOCK. Under $50k → WAIT.</span></div>
+              <div class="ref-row"><span class="rid">V4</span><span><b>Pair age.</b> Under 24 hours old → WAIT, however green the chart.</span></div>
+              <div class="ref-row"><span class="rid">V5</span><span><b>Identity on record.</b> Canonical token or confirmed Pons launch passes. Canonical ticker at a wrong address → BLOCK. Unrecorded identity → WAIT.</span></div>
+            </div>
+            <div class="doc-card">
+              <h3>Canonical reference contracts</h3>
+              <p style="margin:0 0 6px">Verified by address, never by symbol. Any other contract wearing these tickers is a copycat.</p>
+              <div class="canon-row"><b>WETH</b><span>0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73</span></div>
+              <div class="canon-row"><b>PONS</b><span>0x39dbed3a2bd333467115de45665cc57f813c4571</span></div>
+              <div class="canon-row"><b>USDG</b><span>0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168</span></div>
+            </div>
+            <div class="doc-card">
+              <h3>Agent integration pattern</h3>
+              <pre class="codeblock"># before signing any Pons buy
+verdict = vigil_guard_trade(address, "buy")  # example tool
+if verdict == "ALLOW": proceed()
+elif verdict == "WAIT": hold_and_recheck()
+elif verdict == "BLOCK": abort(reason)
+else: retry_later()  # DEFER — never guess</pre>
+              <p>Until the MCP server is live, the same pattern works against the data sources above, or by running the guard checker on this page.</p>
+            </div>
+            <div class="doc-card">
+              <h3>Limits, stated plainly</h3>
+              <ul>
+                <li>ALLOW means the five rules passed when read — not that a token is safe, honest, or going up.</li>
+                <li>Vigil cannot see a dev wallet's intentions or a contract's hidden functions.</li>
+                <li>Read-only by design: no signatures, no custody, no trade execution.</li>
+                <li>Robinhood Chain and Pons only. A market on another chain does not count.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -983,12 +1127,20 @@ claude mcp add --transport http vigil \
             <div class="a"><p>On Robinhood Chain, many tokens share the same name and ticker as a real one — only the contract address differs, and only one is canonical. Vigil keeps a reference list for WETH, PONS, and USDG, and BLOCKs any other address wearing those tickers. That is why every check on this page starts from the address, and why Vigil will always publish its own address in full rather than asking you to search by name.</p></div>
           </details>
           <details class="faq">
-            <summary>Can my AI agent use Vigil?</summary>
-            <div class="a"><p>Today, through the live data sources in the directory — the Pons token API, DEX Screener, and the Robinhood Chain RPC are all callable by an agent right now. Vigil's own MCP server, which would wrap the five checks into one verdict call, is planned — its directory entry is labelled Example until the endpoint is real.</p></div>
+            <summary>Can my AI agent use Vigil today?</summary>
+            <div class="a"><p>Yes, two ways. The guard checker on this page is live, and the data sources behind it — the Pons token API, DEX Screener, and the Robinhood Chain RPC — are callable by an agent right now. Vigil's own MCP server (<span class="mono">vigil_check_token</span>, <span class="mono">vigil_guard_trade</span>, <span class="mono">vigil_scan_launch</span>, <span class="mono">vigil_canonical</span>) is not live yet; its install configs are labelled Example until the endpoint is real.</p></div>
           </details>
           <details class="faq">
             <summary>My token is not a Pons launch. Why WAIT?</summary>
             <div class="a"><p>Vigil is tuned for Pons launches and canonical reference tokens, where identity can be confirmed from a record. A token with neither can be perfectly legitimate — it just has no launchpad record backing who it is, so the identity check waits. Verify the contract address from the project's own official channel; if it matches character for character, you have done the check Vigil cannot.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What should an agent do on WAIT, BLOCK, or DEFER?</summary>
+            <div class="a"><p>WAIT: hold the buy and re-check later — fresh pairs age, thin pools fill or die. BLOCK: abort; a hard rule failed and no chart overrides it. DEFER: every data source was unreachable, so retry rather than guess. Only ALLOW clears the agent to proceed, and even then only past the known traps.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is the Vigil MCP server live?</summary>
+            <div class="a"><p>Not yet. The <span class="mono">vigil_*</span> tools and the Claude Code / Cursor / generic install configs are examples with a placeholder endpoint, labelled as such wherever they appear. What is live today is the guard checker on this page and the three data sources it reads.</p></div>
           </details>
         </div>
       </section>
@@ -997,8 +1149,8 @@ claude mcp add --transport http vigil \
       <div class="wrap">
         <div class="cta-band">
           <div style="flex:1 1 340px">
-            <h2>About to buy a fresh Pons launch?</h2>
-            <p>Give it thirty seconds in the guard first. The check is free and read-only, and it has no opinion about the chart — only about whether the contract, the market, and the exit are real.</p>
+            <h2>Your agent is about to buy a fresh Pons launch?</h2>
+            <p>Give it thirty seconds in the guard first. The check is read-only and has no opinion about the chart — only about whether the contract, the market, and the exit are real.</p>
             <div class="cta-note">Read-only · No signature · No account</div>
           </div>
           <a class="btn amber" href="#guard" style="text-decoration:none">Run the guard</a>
@@ -1014,14 +1166,16 @@ claude mcp add --transport http vigil \
             <span class="brand-name" style="font-size:18px">Vigil</span>
           </a>
           <nav class="foot-links" aria-label="Footer">
+            <a href="#how">How it works</a>
             <a href="#guard">Guard</a>
-            <a href="#mcp">MCP directory</a>
-            <a href="#verdicts">Verdicts</a>
+            <a href="#mcp">MCP</a>
+            <a href="#docs">Docs</a>
             <a href="#token">Token</a>
+            <a href="#faq">FAQ</a>
             <a href="https://dexscreener.com/robinhood" target="_blank" rel="noopener">DEX Screener · Robinhood ↗</a>
           </nav>
         </div>
-        <p class="disclaimer">Vigil is an independent project, not affiliated with Robinhood, Pons, or DEX Screener. Guard checks run in your browser against the public Robinhood Chain RPC, the Pons token API, and the DEX Screener API; results describe the moment they were read and can change at any time. Directory entries point to third-party data sources; a listing is not an endorsement. Nothing here is financial advice.</p>
+        <p class="disclaimer">Vigil is an independent project, not affiliated with Robinhood, Pons, or DEX Screener. Guard checks run in your browser against the public Robinhood Chain RPC, the Pons token API, and the DEX Screener API; results describe the moment they were read and can change at any time. The Vigil MCP server is not live yet; its tools and install configs are examples. Data-source entries point to third-party APIs; a listing is not an endorsement. Nothing here is financial advice.</p>
       </div>
     </footer>
 
@@ -1066,18 +1220,42 @@ claude mcp add --transport http vigil \
         });
       });
 
+      /* =============== MCP install tabs =============== */
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.tabIndex = on ? 0 : -1;
+            var panel = $(t.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () { select(tab, false); });
+          tab.addEventListener("keydown", function (ev) {
+            var n = null;
+            if (ev.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+            if (ev.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (n) { ev.preventDefault(); select(n, true); }
+          });
+        });
+      })();
+
       /* =============== hero terminal (sample session) =============== */
       (function () {
         var body = $("termBody");
         var lines = [
-          '<span class="dim">$</span> vigil check 0x39db…4571',
-          '<span class="dim">token</span>   Pons (PONS) · Robinhood Chain 4663',
+          '<span class="dim">agent</span>   buy 0x39db…4571 on Pons?',
+          '<span class="dim">vigil</span>   checking first — Pons (PONS) · chain 4663',
           '<span class="ok">V1 PASS</span>  contract live · ERC-20 verified',
           '<span class="ok">V2 PASS</span>  pair found · chainId robinhood',
           '<span class="ok">V3 PASS</span>  liquidity above $50K',
           '<span class="ok">V4 PASS</span>  pair past its first day',
           '<span class="ok">V5 PASS</span>  canonical PONS · Pons launch on record',
-          '<span class="dim">verdict</span>  <span class="verdict">ALLOW</span> <span class="dim">— sample session, run the guard for live data</span>'
+          '<span class="dim">verdict</span>  <span class="verdict">ALLOW</span> <span class="dim">— agent may proceed · sample, run the guard for live data</span>'
         ];
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced) { body.innerHTML = lines.join("\n"); return; }
@@ -1443,7 +1621,7 @@ claude mcp add --transport http vigil \
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced || !("IntersectionObserver" in window)) return;
-        var els = document.querySelectorAll(".sec-head, .rule, .step, .srv, .vcard, .token-card, .dir-note, .cta-band, details.faq");
+        var els = document.querySelectorAll(".sec-head, .rule, .step, .srv, .vcard, .token-card, .dir-note, .cta-band, details.faq, .risk, .tool-row, .doc-card");
         if (!els.length) return;
         document.documentElement.classList.add("rv-armed");
         var io = new IntersectionObserver(function (entries) {
