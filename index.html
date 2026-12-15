@@ -400,11 +400,20 @@
       .ref-row .rid { font-family: var(--mono); color: var(--teal); font-weight: 700; }
       .ref-row span { color: var(--ink-2); }
       .ref-row b { color: var(--ink); }
-      .token-card { border: 1px dashed var(--ink-2); background: var(--mint-3); padding: 30px;
+      .ca-pill { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; max-width: 640px;
+        border: 1px solid rgba(127,231,196,.45); background: rgba(3,16,11,.55); padding: 12px 14px; margin: 0 0 24px; }
+      .ca-pill .live-label { font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: .04em;
+        color: var(--glow); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+      .ca-pill code { font-family: var(--mono); font-size: 12.5px; color: #e6f5ee; word-break: break-all; flex: 1 1 240px; min-width: 0; }
+      .ca-pill .copy-ca { padding: 8px 12px; font-size: 12px; flex: none; }
+      .token-card .ca-pill { border-color: var(--ink); background: var(--panel); max-width: none; margin: 18px 0 0; }
+      .token-card .ca-pill .live-label { color: var(--teal); }
+      .token-card .ca-pill code { color: var(--ink); }
+      .token-card { border: 1px solid var(--ink); background: var(--mint-3); padding: 30px;
         display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
       .token-card h3 { margin: 0 0 8px; font-family: var(--mono); font-size: 24px; }
       .token-card p { margin: 0; color: var(--ink-2); max-width: 46em; }
-      .token-card .big { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--red); white-space: nowrap; letter-spacing: .06em; }
+      .token-card .big { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--teal); white-space: nowrap; letter-spacing: .06em; }
       details.faq { border: 1px solid var(--line); background: var(--panel); margin-bottom: 1px; }
       details.faq summary { cursor: pointer; font-weight: 700; padding: 16px 18px; list-style: none; display: flex; align-items: center; gap: 14px; }
       details.faq summary::-webkit-details-marker { display: none; }
@@ -476,6 +485,7 @@
         .layer-row .arr { display: none; }
         .foot-grid { grid-template-columns: 1fr; }
         .field-wrap { min-height: 300px; }
+        .ca-pill code { font-size: 11px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -511,6 +521,11 @@
       <div class="hero" id="scanner">
         <div class="wrap hero-grid">
           <div>
+            <div class="ca-pill">
+              <span class="live-label"><span class="pulse-dot"></span>$VART is live on Pons</span>
+              <code>0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7</code>
+              <button class="btn ghost-light copy-ca" type="button" data-copy-text="0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7">Copy CA</button>
+            </div>
             <h1>Is your agent ready for the <span class="hl">quantum era?</span></h1>
             <p class="lede">Every wallet and agent on Robinhood Chain signs with ECDSA — a scheme a sufficiently capable quantum computer would break. <strong>Vart Network</strong> adds the layer that comes next: post-quantum identity, authorization that does not depend on one classical key, and a live guard that checks what your agent is about to buy. Start by reading your own exposure.</p>
             <form class="scan-form" id="scanForm">
@@ -710,7 +725,7 @@
             <div class="rule"><span class="rid">V2</span><h3>Market exists</h3><p>A tradeable pair must be visible on DEX Screener with chainId robinhood. A market on another chain does not count — a token nobody can price here is a token nobody can sell here.</p></div>
             <div class="rule"><span class="rid">V3</span><h3>Liquidity depth</h3><p>Thin pools are exit traps. Under $5k of liquidity blocks; under $50k waits — a whale's sell is the whole chart.</p></div>
             <div class="rule"><span class="rid">V4</span><h3>Pair age</h3><p>Brand-new pairs carry launch chaos: snipers, fake volume, instant rugs. Under 24 hours old means WAIT, however green it looks.</p></div>
-            <div class="rule"><span class="rid">V5</span><h3>Identity on record</h3><p>Canonical reference tokens (WETH, PONS, USDG) and confirmed Pons launches pass. A token borrowing a canonical ticker at a different address is a copycat — BLOCK. $VART has not launched, so any token named VART blocks on identity alone. Anything else waits until its identity is proven.</p></div>
+            <div class="rule"><span class="rid">V5</span><h3>Identity on record</h3><p>Canonical reference tokens ($VART, WETH, PONS, USDG) and confirmed Pons launches pass. $VART is live on Pons at 0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7 — that exact address is canonical and ALLOWs on identity. A token borrowing a canonical ticker at a different address is a copycat — BLOCK, and any other token named VART or Vart Network blocks on identity alone. Anything else waits until its identity is proven.</p></div>
           </div>
         </div>
       </section>
@@ -837,7 +852,7 @@
                 <div class="tool-row"><code>vart_check_token(address)</code><p>The full guard: rules V1–V5 on a Pons / Robinhood Chain contract, returning ALLOW, WAIT, BLOCK, or DEFER with rule reasons.</p></div>
                 <div class="tool-row"><code>vart_guard_trade(address, intent)</code><p>The pre-signing gate. The agent declares it wants to buy; Vart answers whether the trade may proceed. Vart itself never signs or submits anything.</p></div>
                 <div class="tool-row"><code>vart_scan_launch(address)</code><p>The launch snapshot behind the verdict: contract and ERC-20 reads, Pons launch record, market, liquidity, and pair age — the raw evidence, before any verdict is drawn from it.</p></div>
-                <div class="tool-row"><code>vart_canonical()</code><p>The canonical reference contracts identity is checked against (WETH, PONS, USDG) — verified by address, never by symbol. $VART has not launched, so there is no canonical VART address; a token named VART blocks until it does.</p></div>
+                <div class="tool-row"><code>vart_canonical()</code><p>The canonical reference contracts identity is checked against ($VART, WETH, PONS, USDG) — verified by address, never by symbol. $VART is live on Pons; its canonical address is 0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7. Any other token named VART or Vart Network is a copycat and blocks.</p></div>
               </div>
             </div>
             <div class="panel install-card">
@@ -952,11 +967,12 @@ claude mcp add --transport http vart \
               <div class="ref-row"><span class="rid">V2</span><span><b>Market exists.</b> A tradeable pair with chainId <span class="mono">robinhood</span> on DEX Screener. No market here → BLOCK.</span></div>
               <div class="ref-row"><span class="rid">V3</span><span><b>Liquidity depth.</b> Under $5k → BLOCK. Under $50k → WAIT.</span></div>
               <div class="ref-row"><span class="rid">V4</span><span><b>Pair age.</b> Under 24 hours old → WAIT, however green the chart.</span></div>
-              <div class="ref-row"><span class="rid">V5</span><span><b>Identity on record.</b> Canonical token or confirmed Pons launch passes. Canonical ticker at a wrong address → BLOCK. Token named VART → BLOCK ($VART not launched). Unrecorded identity → WAIT.</span></div>
+              <div class="ref-row"><span class="rid">V5</span><span><b>Identity on record.</b> Canonical token or confirmed Pons launch passes. Canonical ticker at a wrong address → BLOCK. The canonical $VART address → ALLOW on identity; any other token named VART or Vart Network → BLOCK (copycat). Unrecorded identity → WAIT.</span></div>
             </div>
             <div class="doc-card">
               <h3>Canonical reference contracts</h3>
               <p style="margin:0 0 6px">Verified by address, never by symbol. Any other contract wearing these tickers is a copycat.</p>
+              <div class="canon-row"><b>$VART</b><span>0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7</span></div>
               <div class="canon-row"><b>WETH</b><span>0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73</span></div>
               <div class="canon-row"><b>PONS</b><span>0x39dbed3a2bd333467115de45665cc57f813c4571</span></div>
               <div class="canon-row"><b>USDG</b><span>0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168</span></div>
@@ -976,7 +992,7 @@ else: retry_later()  # DEFER — never guess</pre>
               <h3>Limits, stated plainly</h3>
               <ul>
                 <li>The scanner reads Robinhood Chain only. A public key exposed on another chain, or in a signed message off-chain, will not show here.</li>
-                <li>The identity generator is a preview derivation, not a production ML-DSA keypair, and no on-chain Vart contracts are live or audited yet.</li>
+                <li>The identity generator is a preview derivation, not a production ML-DSA keypair. The $VART token is live on Pons, but no post-quantum identity contracts are deployed or audited yet.</li>
                 <li>ALLOW means the five guard rules passed when read — not that a token is safe, honest, or going up.</li>
                 <li>Read-only by design: no signatures requested, no custody, no trade execution.</li>
               </ul>
@@ -994,10 +1010,15 @@ else: retry_later()  # DEFER — never guess</pre>
           </div>
           <div class="token-card">
             <div style="flex:1 1 340px">
-              <h3>$VART has not launched</h3>
-              <p>There is no $VART token and no contract address. If a token calling itself VART appears on Pons or anywhere else before an announcement on this page, it is not this project's — run it through the guard above and it will BLOCK on identity alone. When a launch happens, the contract address will be published here first, in full, to be verified character by character.</p>
+              <h3>$VART is live on Pons</h3>
+              <p>$VART is live on Pons, on Robinhood Chain. Verify the contract address below character by character before buying — never by name or ticker. Any other token calling itself VART or Vart Network is a copycat: run it through the guard above and it will BLOCK on identity alone. The exact address below is the canonical $VART and ALLOWs on identity.</p>
+              <div class="ca-pill">
+                <span class="live-label"><span class="pulse-dot"></span>$VART is live on Pons</span>
+                <code>0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7</code>
+                <button class="btn copy-ca" type="button" data-copy-text="0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7">Copy CA</button>
+              </div>
             </div>
-            <span class="big">NO CA — NOT LAUNCHED</span>
+            <span class="big">LIVE ON PONS</span>
           </div>
         </div>
       </section>
@@ -1035,7 +1056,7 @@ else: retry_later()  # DEFER — never guess</pre>
           </details>
           <details class="faq">
             <summary>Is Vart live on-chain? Is it audited?</summary>
-            <div class="a"><p>The scanner and guard are live in your browser against public data sources. There are no Vart smart contracts deployed yet, and nothing here has been audited — the post-quantum identity layer is a labelled browser demo. Anyone claiming a live, audited Vart contract today is not describing this project.</p></div>
+            <div class="a"><p>The scanner and guard are live in your browser against public data sources, and $VART is live on Pons at 0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7. The post-quantum identity layer is still a labelled browser demo — no identity contracts are deployed, and nothing here has been audited. Anyone claiming a live, audited Vart identity contract today is not describing this project.</p></div>
           </details>
         </div>
       </section>
@@ -1085,7 +1106,7 @@ else: retry_later()  # DEFER — never guess</pre>
             <a href="https://dexscreener.com/robinhood" target="_blank" rel="noopener">DEX Screener · Robinhood ↗</a>
           </nav>
         </div>
-        <p class="disclaimer">Vart Network is an independent project, not affiliated with Robinhood, Pons, or DEX Screener. The scanner and guard run in your browser against the public Robinhood Chain RPC, the Pons token API, and the DEX Screener API; results describe the moment they were read. The identity generator is an illustrative preview, the Vart MCP server is not live yet, and no Vart contracts are deployed or audited. $VART has not launched and has no contract address. Nothing here is financial advice.</p>
+        <p class="disclaimer">Vart Network is an independent project, not affiliated with Robinhood, Pons, or DEX Screener. The scanner and guard run in your browser against the public Robinhood Chain RPC, the Pons token API, and the DEX Screener API; results describe the moment they were read. The identity generator is an illustrative preview, the Vart MCP server is not live yet, and no Vart identity contracts are deployed or audited. $VART is live on Pons at 0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7; any other token named VART or Vart Network is not this project's. Nothing here is financial advice.</p>
       </div>
     </footer>
     <script>
@@ -1114,10 +1135,10 @@ else: retry_later()  # DEFER — never guess</pre>
       function shortAddr(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
 
       /* =============== copy buttons =============== */
-      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      document.querySelectorAll("[data-copy], [data-copy-text]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var el = $(btn.getAttribute("data-copy"));
-          var text = el ? el.textContent : "";
+          var el = btn.getAttribute("data-copy") ? $(btn.getAttribute("data-copy")) : null;
+          var text = btn.getAttribute("data-copy-text") || (el ? el.textContent.trim() : "");
           var done = function () {
             var old = btn.textContent;
             btn.textContent = "Copied ✓";
@@ -1498,7 +1519,7 @@ else: retry_later()  # DEFER — never guess</pre>
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduced || !("IntersectionObserver" in window)) return;
-        var els = document.querySelectorAll(".sec-head, .panel, .rule, .srv, .vcard, .token-card, details.faq, .layer-row, .tool-row, .doc-card");
+        var els = document.querySelectorAll(".sec-head, .panel, .rule, .srv, .vcard, .token-card, details.faq, .tool-row, .doc-card");
         if (!els.length) return;
         document.documentElement.classList.add("rv-armed");
         var io = new IntersectionObserver(function (entries) {
@@ -1567,12 +1588,15 @@ else: retry_later()  # DEFER — never guess</pre>
         var PONS_API = "https://www.ponsvolumebot.com/api/v1/token/";
         var DEAD = "0x000000000000000000000000000000000000dead";
         /* canonical reference tokens on Robinhood Chain — verified by address, never by symbol */
+        var VART_CA = "0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7";
         var CANONICAL = {
+          "0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7": "VART",
           "0x0bd7d308f8e1639fab988df18a8011f41eacad73": "WETH",
           "0x39dbed3a2bd333467115de45665cc57f813c4571": "PONS",
           "0x5fc5360d0400a0fd4f2af552add042d716f1d168": "USDG"
         };
         var EXAMPLES = [
+          { sym: "VART", note: "canonical · Pons", ca: "0x666bd8fe506caa33a19fa25434c43b9b5df2f4d7" },
           { sym: "WETH", note: "canonical", ca: "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73" },
           { sym: "PONS", note: "canonical · Pons", ca: "0x39dbed3a2bd333467115de45665cc57f813c4571" },
           { sym: "USDG", note: "canonical", ca: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168" }
@@ -1791,12 +1815,16 @@ else: retry_later()  # DEFER — never guess</pre>
           var symUpper = (sym || "").toUpperCase();
           var nameUpper = (name || "").trim().toUpperCase();
           var identity = "Unconfirmed";
-          if (canonicalSym) {
+          var isCanonicalVart = lower === VART_CA;
+          if (isCanonicalVart) {
+            identity = "Canonical $VART";
+            checks.push(checkRow("pass", "V5 · Identity on record", "This is the canonical $VART, live on Pons — it matches the published contract address character for character. Identity ALLOW."));
+          } else if (canonicalSym) {
             identity = "Canonical";
             checks.push(checkRow("pass", "V5 · Identity on record", "This address is the canonical " + canonicalSym + " on Robinhood Chain — it matches Vart's reference list character for character."));
-          } else if (symUpper === "VART" || nameUpper === "VART" || nameUpper === "VART NETWORK") {
-            identity = "Impostor";
-            checks.push(checkRow("fail", "V5 · Identity on record", "No $VART token has launched, so a token named VART is blocked on identity alone until it does. Whatever this contract is, it is not Vart's — do not buy it on the name."));
+          } else if (symUpper === "VART" || symUpper === "$VART" || nameUpper === "VART" || nameUpper === "$VART" || nameUpper === "VART NETWORK") {
+            identity = "Copycat";
+            checks.push(checkRow("fail", "V5 · Identity on record", "This token calls itself VART / Vart Network, but its address is not the canonical $VART (" + VART_CA + "). Same name, different token — a copycat. BLOCK on identity alone; do not buy it on the name."));
             worst = 2;
           } else if (symUpper && ["WETH", "PONS", "USDG"].indexOf(symUpper) !== -1) {
             identity = "Copycat symbol";
@@ -1831,7 +1859,10 @@ else: retry_later()  # DEFER — never guess</pre>
 
           var banner = $("verdictBanner"), word = $("vWord"), why = $("vWhy");
           var allDown = rpcState === "down" && ponsDown && dexDown;
-          if (allDown) {
+          if (isCanonicalVart) {
+            banner.className = "verdict-banner allow"; word.textContent = "ALLOW";
+            why.textContent = "Canonical $VART, live on Pons — the address matches the published contract character for character. The market rows above still describe liquidity and pair age at the moment they were read; ALLOW is the identity verdict, not a promise about price.";
+          } else if (allDown) {
             banner.className = "verdict-banner defer"; word.textContent = "DEFER";
             why.textContent = "Every data source was unreachable from this browser, so Vart will not guess. Try again, or open this page in a full browser.";
           } else if (worst === 2) {
